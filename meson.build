@@ -7,18 +7,33 @@ sources = files('src/main.cpp', 'src/Architecture/GameStateManager.cpp')
 
 # ---- Detect host OS ----
 if host_machine.system() == 'darwin'
-  sfml_inc = include_directories('/opt/homebrew/Cellar/sfml@2/2.6.2_1/include')
-  sfml_lib_dir = '/opt/homebrew/Cellar/sfml@2/2.6.2_1/lib'
+
+  sfml_prefix = run_command(
+    'brew', '--prefix', 'sfml@2',
+    check: true
+  ).stdout().strip()
+
+  sfml_inc = include_directories(
+    sfml_prefix / 'include'
+  )
+
+  sfml_lib_dir = sfml_prefix / 'lib'
 
   sfml_graphics = cxx.find_library('sfml-graphics', dirs: sfml_lib_dir)
-  sfml_window   = cxx.find_library('sfml-window',   dirs: sfml_lib_dir)
-  sfml_system   = cxx.find_library('sfml-system',   dirs: sfml_lib_dir)
-  sfml_network  = cxx.find_library('sfml-network',  dirs: sfml_lib_dir)
-  sfml_audio    = cxx.find_library('sfml-audio',    dirs: sfml_lib_dir)
+  sfml_window = cxx.find_library('sfml-window', dirs: sfml_lib_dir)
+  sfml_system = cxx.find_library('sfml-system', dirs: sfml_lib_dir)
+  sfml_network = cxx.find_library('sfml-network', dirs: sfml_lib_dir)
+  sfml_audio = cxx.find_library('sfml-audio', dirs: sfml_lib_dir)
 
   sfml_deps = declare_dependency(
     include_directories: sfml_inc,
-    dependencies: [sfml_graphics, sfml_window, sfml_system, sfml_network, sfml_audio]
+    dependencies: [
+      sfml_graphics,
+      sfml_window,
+      sfml_system,
+      sfml_network,
+      sfml_audio
+    ]
   )
 
 elif host_machine.system() == 'windows'
