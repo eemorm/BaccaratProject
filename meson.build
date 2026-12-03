@@ -35,8 +35,10 @@ if host_machine.system() == 'darwin'
       sfml_audio
     ]
   )
+  platform_link_args = ['-framework', 'CoreFoundation']
 
 elif host_machine.system() == 'windows'
+  platform_link_args = []
   sfml_inc = include_directories('libs/SFML/include')
   sfml_lib_dir = meson.source_root() / 'libs/SFML/lib'
 
@@ -55,18 +57,13 @@ endif
 # ---- Executable ----
 # Install EXE directly to prefix (root install folder)
 executable(
-  'Croupier',
-  sources,
-  dependencies: sfml_deps,
-  install: true,
-  install_dir: get_option('prefix')
+    'Croupier',
+    sources,
+    dependencies: sfml_deps,
+    link_args: platform_link_args,
+    install: true,
+    install_dir: get_option('prefix')
 )
-
-# ---- Assets ----
-install_subdir('textures', install_dir: get_option('prefix'))
-install_subdir('audio',    install_dir: get_option('prefix'))
-install_subdir('fonts',    install_dir: get_option('prefix'))
-install_subdir('shaders',  install_dir: get_option('prefix'))
 
 # ---- SFML DLLs for Windows ----
 if host_machine.system() == 'windows'

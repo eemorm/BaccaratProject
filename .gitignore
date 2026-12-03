@@ -1,5 +1,39 @@
-build
-.vscode
+
+# Build output
+/build/
+/dist/
+/release/
+
+# Meson / Ninja
+/meson-private/
+/meson-logs/
+/meson-info/
+/.ninja_deps
+/.ninja_log
+
+# VS Code
+.vscode/
+
+# Subprojects
 subprojects/*
 !subprojects/*.wrap
-install
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Compiled files
+*.o
+*.obj
+*.dylib
+*.dll
+*.so
+*.a
+*.exe
+*.app
+
+# Temporary files
+*.tmp
+*.log
+*~
